@@ -1,0 +1,36 @@
+{
+  "group_id": "7d35ae6a-436c-4738-a521-e9d65878cbe7",
+  "states": [
+    {
+      "character": {
+        "id": "2346dea7-b86d-4481-a324-f1c5dbe0d525",
+        "name": "Idle",
+        "prompt": "pixel art, 64x64, pixelated, 1girl, female, young woman, starter character, base character model, full body, front view, standing pose, neutral idle stance, wearing simple white underwear, sports bra and shorts, two-piece undergarments, barefoot, dark hair in a ponytail, clear silhouette, sharp pixel edges, distinct dark outline, limited color palette, 16-bit retro game sprite, clean pixel art, isolated, solid white background, upscaled with nearest-neighbor for sharp pixel visibility, no blur, no anti-aliasing",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-11-07T14:26:05.462767+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-07T14:29:39.879621"
+}

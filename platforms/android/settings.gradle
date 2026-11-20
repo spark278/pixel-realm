@@ -1,0 +1,2 @@
+rootProject.name = 'PixelRealmAndroid'
+include ':app'

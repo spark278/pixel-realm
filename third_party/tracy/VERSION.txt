@@ -1,0 +1,1 @@
+Tracy v0.14.1 client (public/ from https://github.com/wolfpld/tracy/archive/refs/tags/v0.14.1.tar.gz), BSD-3. Server: windows-0.14.1.zip from the same release.

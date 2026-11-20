@@ -1,0 +1,19 @@
+build/
+*.sav
+imgui.ini
+.gradle/
+.cxx/
+local.properties
+
+# Android build output
+platforms/android/build/
+platforms/android/app/build/
+
+# Prebuilt profiler binaries (download from the Tracy releases instead)
+tools/tracy/
+
+# Python cache
+__pycache__/
+
+# Old code snapshots (git history replaces them)
+backup/

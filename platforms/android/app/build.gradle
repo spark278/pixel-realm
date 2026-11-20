@@ -1,0 +1,81 @@
+// The Android app of a game on the engine. Based on SDL 3.4.18 android-project/app/build.gradle.
+//
+//   gradlew assembleDebug                 -> Pixel Realm  (app/build/outputs/apk/debug/app-debug.apk)
+//   gradlew assembleDebug -Pgame=hello    -> examples/hello
+//
+// The native code is the project's root CMakeLists.txt built with the NDK: only the chosen game's target
+// (engine_add_game makes it lib<target>.so with SDL linked in statically). The game's data/ folder
+// becomes data/ in the APK assets, where the engine reads it through SDL.
+
+plugins {
+    id 'com.android.application'
+}
+
+def root = file('../../..')
+def games = [
+    PixelRealm: [id: 'com.horielov.pixelrealm', label: 'Pixel Realm', data: "$root/data"],
+    hello     : [id: 'com.horielov.hello',      label: 'Hello',       data: "$root/examples/hello/data"],
+]
+def gameName = project.findProperty('game') ?: 'PixelRealm'
+def game = games[gameName]
+if (game == null) throw new GradleException("Unknown game '$gameName', known: ${games.keySet()}")
+
+def assetsDir = layout.buildDirectory.dir("generated/game_assets/$gameName").get().asFile
+def copyGameData = tasks.register('copyGameData', Sync) {
+    from game.data
+    into "$assetsDir/data"
+}
+
+android {
+    namespace = 'px.engine'
+    compileSdk = 35
+    ndkVersion = '27.0.12077973'
+    defaultConfig {
+        applicationId game.id
+        minSdk = 21
+        targetSdk = 35
+        versionCode 1
+        versionName '1.0'
+        resValue 'string', 'app_name', game.label
+        resValue 'string', 'native_library', gameName
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_PLATFORM=android-21', '-DANDROID_STL=c++_static'
+                targets gameName
+                // Phones are arm64; x86_64 is the emulator.
+                abiFilters 'arm64-v8a', 'x86_64'
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            // The game is unplayably slow without optimisation; keep the debug build only for Java/APK things.
+            externalNativeBuild { cmake { arguments '-DCMAKE_BUILD_TYPE=Release' } }
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "$root/CMakeLists.txt"
+            version '3.31.6'
+            // Separate native build folders per game, so switching -Pgame does not rebuild everything twice.
+            buildStagingDirectory "$root/build/android/$gameName"
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir(assetsDir)
+    buildFeatures {
+        resValues = true
+    }
+    lint {
+        abortOnError = false
+    }
+}
+
+tasks.named('preBuild') { dependsOn copyGameData }

@@ -1,0 +1,22 @@
+// From SDL 3.4.18 android-project/build.gradle (Android Gradle Plugin 8.7.3, Gradle 8.12 in the wrapper).
+
+buildscript {
+    repositories {
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+    }
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
